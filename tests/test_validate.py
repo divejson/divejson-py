@@ -629,8 +629,6 @@ def test_a_species_with_no_name_is_identified_by_one_registry_entry(entry: dict)
 
 # -- a contact's external ids ---------------------------------------------------------------------
 
-CONTACT = "0198a6f0-9999-7020-8000-000000000020"
-
 
 def _with_contacts(*contacts: dict) -> dict:
     return {"format": "divejson", "version": "1.0", "exported_at": "2026-09-05T00:00:00+00:00", "contacts": list(contacts)}
