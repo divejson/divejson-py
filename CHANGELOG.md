@@ -7,6 +7,14 @@ this file is about the package, whose version moves independently.
 
 ## Unreleased
 
+- **A contact carries `external_ids`.** §6.18 of
+  [the specification](https://github.com/divejson/divejson/blob/main/spec/divejson.md) gives a
+  contact the party's entries in registries outside the logbook, the External Id a dive site and
+  a species already carry. `divejson validate` refuses one registry entry listed twice on a
+  contact, compared on the registry and the identifier alone, as it does on a site and a species.
+  The UDDF writer reports a contact's entries as not written, neither a `<divebase>` nor a
+  `<shop>` having a slot for one. No reader produces the member.
+
 ## 0.38.0
 
 - **Breaking: every homepage of a contact and of a buddy is read as a link, and the finding

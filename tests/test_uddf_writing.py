@@ -1243,6 +1243,21 @@ def test_a_contacts_position_has_no_slot_and_is_reported(schema) -> None:
     assert messages(source, "contacts/0") == ["UDDF has no slot for position; it is not written"]
 
 
+def test_a_contacts_external_ids_have_no_slot_and_are_reported(schema) -> None:
+    """Neither a `<divebase>` nor a `<shop>` holds a registry entry, as a `<site>` holds none."""
+    source = one_dive(contact_uuid=CONTACT_UUID)
+    source["contacts"] = [
+        contact(
+            roles=["dive_center"],
+            external_ids=[{"registry": "openstreetmap", "identifier": "node/4433221100"}],
+        )
+    ]
+    text = written(source, schema)
+    assert "4433221100" not in text
+    assert "external_ids" not in read_back(source)["contacts"][0]
+    assert messages(source, "contacts/0") == ["UDDF has no slot for external_ids; it is not written"]
+
+
 @pytest.mark.parametrize(
     ("roles", "said"),
     [

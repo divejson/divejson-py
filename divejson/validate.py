@@ -3,10 +3,10 @@
 Two passes, mirroring §3 of the specification: the JSON Schema (types, required members,
 enums, ranges, lengths, and the structural rules like Position objects), then the
 semantic requirements the schema cannot express — identifier uniqueness, referential
-closure, a record listed once in a list of references and a registry entry once in a site's
-or a species' external ids, a tag listed once on a dive or a site and a site's names each
-once when trimmed and case-folded, cross-member arithmetic, profile-series integrity and
-span, what a recording carries, the offset requirement on ``exported_at``, and the
+closure, a record listed once in a list of references and a registry entry once in a site's,
+a species' or a contact's external ids, a tag listed once on a dive or a site and a site's
+names each once when trimmed and case-folded, cross-member arithmetic, profile-series
+integrity and span, what a recording carries, the offset requirement on ``exported_at``, and the
 gradient-factor order.
 
 §4's member order is a SHOULD, not a requirement on the document: a generic
@@ -349,6 +349,9 @@ def _semantic_issues(doc: dict[str, Any]) -> list[Issue]:
 
     for index, species in enumerate(collections["species"]):
         _check_external_ids(species, f"species/{index}", issues)
+
+    for index, contact in enumerate(collections["contacts"]):
+        _check_external_ids(contact, f"contacts/{index}", issues)
 
     for index, gear_set in enumerate(collections["gear_sets"]):
         _check_reference_list(
