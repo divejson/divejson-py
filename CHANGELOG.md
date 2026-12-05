@@ -7,6 +7,8 @@ this file is about the package, whose version moves independently.
 
 ## Unreleased
 
+## 0.39.0
+
 - **A contact carries `external_ids`.** §6.18 of
   [the specification](https://github.com/divejson/divejson/blob/main/spec/divejson.md) gives a
   contact the party's entries in registries outside the logbook, the External Id a dive site and
