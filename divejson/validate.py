@@ -350,6 +350,9 @@ def _semantic_issues(doc: dict[str, Any]) -> list[Issue]:
     for index, species in enumerate(collections["species"]):
         _check_external_ids(species, f"species/{index}", issues)
 
+    for index, contact in enumerate(collections["contacts"]):
+        _check_external_ids(contact, f"contacts/{index}", issues)
+
     for index, gear_set in enumerate(collections["gear_sets"]):
         _check_reference_list(
             gear_set, "gear_uuids", known["gear"], "gear", f"gear_sets/{index}", issues

@@ -624,3 +624,47 @@ def test_a_species_with_no_name_is_identified_by_one_registry_entry(entry: dict)
     the only place the `worms` side of that arm is exercised.
     """
     assert _species_issues(external_ids=[entry]) == []
+
+
+# -- a contact's external ids ---------------------------------------------------------------------
+
+CONTACT = "0198a6f0-9999-7020-8000-000000000020"
+
+
+def _with_contacts(*contacts: dict) -> dict:
+    return {"format": "divejson", "version": "1.0", "exported_at": "2026-09-05T00:00:00+00:00", "contacts": list(contacts)}
+
+
+def _contact_issues(**members) -> list[str]:
+    """One contact named Blue Hole Divers, carrying `members`."""
+    document = _with_contacts({"uuid": CONTACT, "name": "Blue Hole Divers", **members})
+    return [str(issue) for issue in validate_document(document)]
+
+
+def test_one_registry_entry_twice_on_a_contact_is_refused_on_the_pair_alone() -> None:
+    """Rule 7 reaches a contact's list as it reaches a site's and a species'."""
+    entry = {"registry": "openstreetmap", "identifier": "node/4433221100"}
+    assert _contact_issues(external_ids=[entry, {**entry, "extensions": {"example.app": {"source": "catalogue"}}}]) == [
+        "contacts/0/external_ids/1: the openstreetmap entry 'node/4433221100' is already listed at "
+        "contacts/0/external_ids/0 (spec §3 rule 7)"
+    ]
+
+
+def test_a_contact_may_carry_entries_differing_in_either_half() -> None:
+    assert _contact_issues(
+        external_ids=[
+            {"registry": "openstreetmap", "identifier": "node/4433221100"},
+            {"registry": "openstreetmap", "identifier": "way/4433221100"},
+            {"registry": "wikidata", "identifier": "Q1137468"},
+        ]
+    ) == []
+
+
+def test_two_contacts_may_share_one_registry_entry() -> None:
+    """A shared entry is evidence that two contacts are one party, never a defect."""
+    entry = {"registry": "openstreetmap", "identifier": "node/4433221100"}
+    document = _with_contacts(
+        {"uuid": CONTACT, "name": "Blue Hole Divers", "external_ids": [entry]},
+        {"uuid": "0198a6f0-9999-7021-8000-000000000021", "name": "Blue Hole", "external_ids": [entry]},
+    )
+    assert validate_document(document) == []
