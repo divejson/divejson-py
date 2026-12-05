@@ -19,8 +19,9 @@ certification alone, what a sighting's three defects are reported as, the collec
 validator walks, which the schema can gain one of without it, what rule 8 counts as one
 tag — a fold one fixture cannot sweep — and, on a site, what each of the four rules reports,
 the name the fold of its other names starts from, and the half of an external id that makes
-two entries two — and, on a species, that rule 7 reaches its external ids too, and the arm
-of its identity rule that a registry entry satisfies with no name beside it.
+two entries two — on a species, that rule 7 reaches its external ids too, and the arm of its
+identity rule that a registry entry satisfies with no name beside it — and, on a contact,
+that rule 7 reaches its external ids as well and that two contacts may share an entry.
 Everything already covered by a pair stays covered by the pair.
 """
 
