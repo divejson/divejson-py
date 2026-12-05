@@ -541,7 +541,7 @@ where one pointing at the other branch is a wrong answer nothing would.
 
 **A name-only `<divebase>` nothing in the file points at does not come back.** A contact with
 nothing to write but its name — no address, phone, email, links or notes, its roles,
-position and `created_at` having no slot — goes out as exactly the shape
+position, `external_ids` and `created_at` having no slot — goes out as exactly the shape
 [`uddf-mapping.md`](uddf-mapping.md) skips as a placeholder wherever no dive links it and no
 `<accomodation>` copy carries its name, and there it is reported `dropped`. The ordinary case
 is a school only a course or a card names, those records having no slot at all; the other is
@@ -902,6 +902,7 @@ writer leaves empty:
 | a link's `label` | `contactType`'s `<homepage>` holds an address and nothing beside it; *Contacts* above |
 | `links` on a gear item and on a trip | no slot. UDDF's `<link>` names an element in the file by its id, never an address, and the only `<homepage>`s near either record belong to somebody else's contact block — a piece's `<manufacturer>` and its purchase's `<shop>`, a part's `<accomodation>` — so a manual's address written there would say the maker's homepage is that page, and an itinerary's the hotel's. A course's go with the course |
 | `contacts[].position` | no slot: `<divebase>`, `<shop>` and `<accomodation>` carry no `<geography>`, and `addressType` holds no coordinates — only a `<site>` and a `<trippart>` have one, and a part's is where the part was |
+| `contacts[].external_ids` | no slot: `<divebase>`, `<shop>` and `<accomodation>` hold no identifier from outside the file, as a `<site>` holds none for a site's, and the `id` each carries is the file's own |
 | `contact_uuid` on a course, a certification or a service record, and a certification's `instructor_uuid` | the record has no slot (above), and its reference goes with it |
 | `trips[].people`, `courses[].people` | `<trippart>` links only a dive base, and UDDF has no course; *People* above |
 | a dive's person reference with a role other than `buddy` or `guide`, or with `guide` where the dive has no `<divebase>` | the role has no spelling there; the reference goes out as a plain link, and *People* above says why |

@@ -249,6 +249,10 @@ shop, an accommodation or an operator on a map. A `<trippart>`'s own `<geography
 the part was, which is the part's `location` (*Trips* below) and not the place it stayed at,
 so it is never read as its accommodation's position.
 
+**Nor has a contact's `external_ids`.** None of the four shapes carries an identifier from
+outside the file — the `id` each does carry is the file's own, read as the contact's uuid —
+so a contact read from UDDF never carries an entry.
+
 **`contacts[]` lists the bases in file order, then the shops, then the contacts the trip parts
 add in part order, then those the kit list's purchases add**, and a contact's `roles` come in
 the order §6.18's table gives them. Neither order is a fact about the file — `roles` is a

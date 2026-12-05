@@ -1002,6 +1002,12 @@
         "latitude": -44.6722,
         "longitude": 167.9237
       },
+      "external_ids": [
+        {
+          "registry": "openstreetmap",
+          "identifier": "node/11284490217"
+        }
+      ],
       "notes": "Runs the fiord boat, fills trimix, and has bunks above the shop.",
       "created_at": "2026-06-01T08:30:00+12:00",
       "extensions": {
