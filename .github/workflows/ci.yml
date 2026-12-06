@@ -52,6 +52,8 @@ jobs:
           ref="$(tr -d '[:space:]' < SPEC_REF)"
           echo "SPEC_REF=$ref" >> "$GITHUB_ENV"
           git clone --quiet https://github.com/divejson/divejson.git "$RUNNER_TEMP/spec"
+          # A pin at a pull request's head from a fork is reachable only by its id.
+          git -C "$RUNNER_TEMP/spec" fetch --quiet origin "$ref"
           git -C "$RUNNER_TEMP/spec" checkout --quiet "$ref"
 
       # A subset check, not an equality one: this repository may carry pairs and mapping
