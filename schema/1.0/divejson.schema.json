@@ -108,6 +108,7 @@
         "born_on": { "$ref": "#/$defs/date" },
         "emergency_contacts": { "type": "array", "items": { "$ref": "#/$defs/emergency_contact" } },
         "insurances": { "type": "array", "items": { "$ref": "#/$defs/insurance" } },
+        "memberships": { "type": "array", "items": { "$ref": "#/$defs/membership" } },
         "portrait_file": { "$ref": "#/$defs/stored_file" },
         "created_at": { "$ref": "#/$defs/date_time" },
         "extensions": { "$ref": "#/$defs/extensions" }
@@ -134,6 +135,17 @@
         "extensions": { "$ref": "#/$defs/extensions" }
       },
       "required": ["provider"],
+      "additionalProperties": false
+    },
+    "membership": {
+      "type": "object",
+      "properties": {
+        "organisation": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "number": { "type": "string", "maxLength": 64 },
+        "website": { "$ref": "#/$defs/link/properties/url" },
+        "extensions": { "$ref": "#/$defs/extensions" }
+      },
+      "required": ["organisation"],
       "additionalProperties": false
     },
     "dive": {

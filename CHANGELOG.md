@@ -7,6 +7,12 @@ this file is about the package, whose version moves independently.
 
 ## Unreleased
 
+- **A diver carries `memberships`.** §6.1 of
+  [the specification](https://github.com/divejson/divejson/blob/main/spec/divejson.md) gives the
+  diver the agencies, federations and clubs they belong to: a free-text `organisation`, a
+  `number` and a `website`. The UDDF writer reports them as not written. No reader produces the
+  member yet.
+
 ## 0.39.0
 
 - **A contact carries `external_ids`.** §6.18 of

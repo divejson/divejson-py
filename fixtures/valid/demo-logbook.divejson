@@ -26,6 +26,16 @@
         "expires_on": "2027-03-31"
       }
     ],
+    "memberships": [
+      {
+        "organisation": "BSAC",
+        "number": "1043392",
+        "website": "https://www.bsac.com/"
+      },
+      {
+        "organisation": "Croydon Sub-Aqua Club"
+      }
+    ],
     "created_at": "2026-08-10T15:05:45.913772Z",
     "extensions": {
       "opendiving": {
